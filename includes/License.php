@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
 /**
  * License management for the Pro plugin.
  *
- * Handles Lemon Squeezy license key validation via custom API endpoint.
+ * Validates Pro license keys through the Shortcode to Blocks API.
  * License keys are stored locally in wp_options and validated against your backend.
  */
 class License {
@@ -240,9 +240,9 @@ class License {
 		echo '<p class="description">';
 		echo wp_kses_post(
 			sprintf(
-				/* translators: %s: URL to customer billing portal */
-				__('Find your license key in your <a href="%s" target="_blank" rel="noopener">customer account</a>.', 'shortcode-to-blocks-pro'),
-				'https://shortcode-to-blocks.lemonsqueezy.com/billing'
+				/* translators: %s: URL to the Shortcode to Blocks account page */
+				__('Recover your license key from the <a href="%s" target="_blank" rel="noopener">Shortcode to Blocks account page</a>.', 'shortcode-to-blocks-pro'),
+				esc_url('https://shortcodetoblocks.com/account/')
 			)
 		);
 		echo '</p>';
@@ -275,9 +275,9 @@ class License {
 		echo '<p class="description">';
 		echo wp_kses_post(
 			sprintf(
-				/* translators: %s: URL to customer billing portal */
-				__('Double-check your license key or <a href="%s" target="_blank" rel="noopener">manage your subscription</a> to reactivate.', 'shortcode-to-blocks-pro'),
-				'https://shortcode-to-blocks.lemonsqueezy.com/billing'
+				/* translators: %s: URL to the Shortcode to Blocks account page */
+				__('Double-check your license key or <a href="%s" target="_blank" rel="noopener">manage your license and billing</a>.', 'shortcode-to-blocks-pro'),
+				esc_url('https://shortcodetoblocks.com/account/')
 			)
 		);
 		echo '</p>';
